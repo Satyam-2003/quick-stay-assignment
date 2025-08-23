@@ -19,20 +19,25 @@ const clerkWebhook = async (req, res) => {
 
     const { data, type } = req.body;
 
-    const userData = {
-      _id: data.id,
-      email: data.email_addresses[0].email_address,
-      username: data.first_name + " " + data.last_name,
-      image: data.image_url,
-    };
-
     //cases for Different events
     switch (type) {
       case "user.created": {
+        const userData = {
+          _id: data.id,
+          email: data.email_addresses[0].email_address,
+          username: data.first_name + " " + data.last_name,
+          image: data.image_url,
+        };
         await User.create(userData);
         break;
       }
       case "user.updated": {
+        const userData = {
+          _id: data.id,
+          email: data.email_addresses[0].email_address,
+          username: data.first_name + " " + data.last_name,
+          image: data.image_url,
+        };
         await User.findByIdAndUpdate(data.id, userData);
         break;
       }
@@ -47,9 +52,11 @@ const clerkWebhook = async (req, res) => {
 
     return res.status(200).json({ success: true, message: "Webhook recieved" });
   } catch (error) {
-    console.log(error.message)
-    return res.status(404).json({success: false, message: "Internal server error"})
+    console.log(error.message);
+    return res
+      .status(404)
+      .json({ success: false, message: "Internal server error" });
   }
 };
 
-export default clerkWebhook
+export default clerkWebhook;

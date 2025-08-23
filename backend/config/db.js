@@ -3,11 +3,20 @@ import mongoose from "mongoose";
 const connectDB = async () => {
   try {
     mongoose.connection.on("connected", () => {
-      console.log("Database connected ");
+      console.log("✅ MongoDB connected");
     });
-    await mongoose.connect(`${process.env.MONGODB_URI}/travel-booking`);
+
+    mongoose.connection.on("error", (err) => {
+      console.error("❌ MongoDB connection error: ", err);
+    });
+
+    await mongoose.connect(`${process.env.MONGODB_URI}/travel-booking`, {
+      useNewUrlParser: true,
+      useUnifiedTopology: true,
+    });
   } catch (error) {
-    console.log(error.message);
+    console.error("❌ Error connecting to DB:", error.message);
+    process.exit(1);
   }
 };
 

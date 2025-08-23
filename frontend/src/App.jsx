@@ -12,6 +12,8 @@ import Layout from "./pages/hotelOwner/Layout";
 import AddRoom from "./pages/hotelOwner/AddRoom";
 import ListRoom from "./pages/hotelOwner/ListRoom";
 import Dashboard from "./pages/hotelOwner/Dashboard";
+import Experience from "./pages/Experience";
+import About from "./pages/About";
 
 const App = () => {
   const isOwnerPath = useLocation().pathname.includes("owner");
@@ -26,6 +28,8 @@ const App = () => {
           <Route path="/rooms" element={<Allrooms />} />
           <Route path="/room/:id" element={<RoomDetails />} />
           <Route path="/my-booking" element={<MyBooking />} />
+          <Route path="/experience" element = {<Experience/>}/>
+          <Route path="/about" element = {<About/>}/>
           <Route path="/owner" element={<Layout />}>
             <Route index element={<Dashboard />} />
             <Route path="add-room" element={<AddRoom />} />

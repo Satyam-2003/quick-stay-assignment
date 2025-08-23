@@ -26,7 +26,7 @@ const userSchema = new mongoose.Schema(
     recentSearchedCities: [
       {
         type: String,
-        required: true,
+        required: false, // ✅ safer (can be empty at first)
       },
     ],
   },
@@ -34,5 +34,4 @@ const userSchema = new mongoose.Schema(
 );
 
 const User = mongoose.model("User", userSchema);
-
-export default User
+export default User;

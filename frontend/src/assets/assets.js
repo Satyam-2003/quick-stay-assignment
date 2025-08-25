@@ -140,6 +140,44 @@ export const hotelDummyData = {
     "__v": 0
 }
 
+export const hotels = [
+  {
+    id: 1,
+    name: "Urbanza Suites",
+    city: "New York",
+    maxGuests: 4,
+    pricePerNight: 2500,
+    description: "Luxury hotel in the heart of Delhi with premium amenities.",
+    image: roomImg3,
+    bookings: [
+      { checkIn: "2025-08-28", checkOut: "2025-08-30" },
+      { checkIn: "2025-09-05", checkOut: "2025-09-07" },
+    ],
+  },
+  {
+    id: 2,
+    name: "Ocean View Resort",
+    city: "Goa",
+    maxGuests: 2,
+    pricePerNight: 4500,
+    description: "Beachfront resort with stunning sea views and luxury rooms.",
+    image: roomImg1,
+    bookings: [
+      { checkIn: "2025-08-25", checkOut: "2025-08-27" },
+    ],
+  },
+  {
+    id: 3,
+    name: "Hilltop Retreat",
+    city: "Manali",
+    maxGuests: 6,
+    pricePerNight: 3500,
+    description: "Scenic mountain retreat perfect for families and groups.",
+    image: roomImg2,
+    bookings: [],
+  },
+];
+
 // Rooms Dummy Data
 export const roomsDummyData = [
     {

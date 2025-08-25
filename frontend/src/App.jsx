@@ -15,10 +15,12 @@ import Dashboard from "./pages/hotelOwner/Dashboard";
 import Experience from "./pages/Experience";
 import About from "./pages/About";
 
+
 const App = () => {
   const isOwnerPath = useLocation().pathname.includes("owner");
 
   return (
+    
     <div>
       {!isOwnerPath && <Navbar />}
       {false && <HotelReg />}

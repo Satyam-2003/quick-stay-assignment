@@ -104,6 +104,7 @@ const FeaturedDestination = () => {
             className="mt-1 block w-28 rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-blue-400 focus:ring focus:ring-blue-200"
           >
             <option value={0}>All</option>
+            <option value={3}>3.5 ★ & up</option>
             <option value={4}>4 ★ & up</option>
             <option value={4.5}>4.5 ★ & up</option>
           </select>
